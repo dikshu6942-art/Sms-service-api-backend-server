@@ -86,7 +86,6 @@ CSS_STYLE = """
     button:hover { background:#fff; box-shadow:0 0 10px #fff; }
     a { color:#00d4ff; text-decoration:none; font-weight:bold; }
     .header-bar { display:flex; justify-content:space-between; align-items:center; }
-    .admin-grid { display:grid; grid-template-columns:1fr; gap:15px; }
     .sms-item { border-bottom:1px solid #00ff4133; padding:10px 0; font-size:14px; }
     .sms-box { border:1px solid #00ff4155; padding:10px; height:500px; overflow-y:auto; background:#000; }
     .device-grid { display:grid; grid-template-columns:1fr; gap:15px; }
