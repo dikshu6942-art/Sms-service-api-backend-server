@@ -1,6 +1,7 @@
 import sqlite3
 import random
 import string
+import asyncio
 from datetime import datetime
 from fastapi import FastAPI, Request, Form, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -8,6 +9,16 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 app = FastAPI()
 DB_PATH = "sms.db"
 OWNER_PASSWORD = "vanshx6942"
+
+# ================= SERVER KO JAGAYE RAKHNE KA TARIKA =================
+@app.on_event("startup")
+async def startup_event():
+    asyncio.create_task(keep_alive())
+
+async def keep_alive():
+    while True:
+        await asyncio.sleep(5) # Har 5 second me server active rahega
+# ====================================================================
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
